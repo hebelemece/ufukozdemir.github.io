@@ -1,0 +1,194 @@
+# UI text for every page, by language. Keys used by _layouts and _includes.
+# Homepage keys mirror the old data-i18n names.
+en:
+  skip: Skip to content
+  home: UFUKOZDEMIR.DEV
+  nav.about: About
+  nav.ai: AI
+  nav.work: Work
+  nav.hi: Say hi
+  sticker: ★ agentic since '25
+  h1: builds agents.
+  lead: Senior Software Developer. 15+ years of backend engineering, now writing agentic coding tools and AI servers that do real work.
+  cta.see: See what I build ↓
+  stat1: years shipping backend
+  stat2: days deep in agentic coding
+  about.h: Hello, <u>I'm Ufuk</u>
+  about.1: I'm a backend developer at heart — .NET, distributed systems, and the high-traffic betting platforms behind Nesine.com and Türkiye Jokey Kulübü. I love complex problems and layered architectures.
+  about.2: 'For the past year I''ve been all-in on <b>agentic coding</b>: writing tools for AI agents, building AI servers, and playing an active role in my company''s AI journey.'
+  ai.h: What I <u>build with AI</u>
+  ai.1.t: Agentic coding tools
+  ai.1.d: Tools and workflows that let AI agents read, write and ship code with engineers.
+  ai.2.t: AI servers
+  ai.2.d: Servers that plug AI tools into the systems and context a company runs on.
+  ai.3.t: AI for monitoring
+  ai.3.d: AI on production signals, so teams know what's going on — faster.
+  ai.4.t: AI for performance
+  ai.4.d: Hunting bottlenecks and tuning large, high-traffic systems with AI.
+  work.h: Where I've <u>worked</u>
+  work.1.when: 2021<br>→ NOW
+  work.1.a: Agentic coding tools &amp; AI servers; active role in the company's AI journey
+  new: NEW
+  work.1.b: Scalable betting platform features on .NET
+  work.1.c: Database performance optimisation and caching
+  work.1.d: Real-time data processing systems
+  work.2.a: Core betting systems and internal applications
+  work.2.b: Secure payment processing solutions
+  work.2.c: Maintained and improved legacy systems
+  stack.h: The <u>toolbox</u>
+  chip.1: Agentic coding
+  chip.2: AI servers
+  chip.3: Agent tooling
+  chip.4: Microservices
+  words.h: Nice <u>words</u>
+  contact.h: Let's talk AI.
+  contact.p: Agents, AI servers, backend war stories — I'm in.
+  footer: © Ufuk Özdemir — made with care (and a few agents)
+  footer.term: open terminal
+  title: Ufuk Özdemir — Senior Software Developer · Agentic AI
+  description: Ufuk Özdemir — Senior Software Developer with 15+ years in backend, building agentic coding tools and AI servers for monitoring, coding and performance.
+  og_title: Ufuk Özdemir — builds agents
+  og_description: 15+ years of backend engineering, now building agentic coding tools and AI servers.
+  home_url: /
+  blog_url: /blog/
+  feed_url: /feed.xml
+  other: tr
+  other_name: Türkçe
+  locale: en_US
+  other_locale: tr_TR
+  nav_label: Main
+  nav_blog: Blog
+  term_open: Open terminal
+  term_close: Close terminal
+  term_input: Command
+  blog_title: Blog — Ufuk Özdemir
+  blog_description: 'Ufuk Özdemir writes about agentic coding, AI servers and using AI in real software teams: practical guides, tools, models and lessons learned.'
+  blog_h: The <u>blog</u>
+  blog_lead: Practical writing on agentic coding, AI servers and putting AI to work in real software teams.
+  coming_soon: The first articles are on their way. Follow along on LinkedIn or subscribe via RSS.
+  latest_h: Latest <u>writing</u>
+  all_posts: All articles →
+  min_read: min read
+  published: Published
+  updated: Updated
+  read_other: Bu yazıyı Türkçe oku
+  read_other_lang: tr
+  toc: Contents
+  share: Share
+  copy_link: Copy link
+  copied: Link copied
+  newer: Newer
+  older: Older
+  author_h: Written by
+  author_bio: Senior Software Developer with 15+ years in backend engineering. Builds agentic coding tools and AI servers that bring AI into monitoring, coding and performance work.
+  more_about: More about me
+  rss: RSS
+  months:
+  - January
+  - February
+  - March
+  - April
+  - May
+  - June
+  - July
+  - August
+  - September
+  - October
+  - November
+  - December
+tr:
+  skip: İçeriğe geç
+  home: UFUKOZDEMIR.DEV
+  nav.about: Hakkımda
+  nav.ai: AI
+  nav.work: Deneyim
+  nav.hi: Merhaba de
+  sticker: ★ 2025'ten beri agentic
+  h1: agent inşa ediyor.
+  lead: Senior Software Developer. 15+ yıllık backend deneyimi; şimdi gerçek iş yapan agentic kodlama araçları ve AI server'lar yazıyor.
+  cta.see: Neler yaptığıma bak ↓
+  stat1: yıllık backend deneyimi
+  stat2: gündür <span lang="en">agentic</span> kodlamanın içinde
+  about.h: Merhaba, <u>ben Ufuk</u>
+  about.1: 'Özünde bir backend geliştiricisiyim: .NET, dağıtık sistemler ve Nesine.com ile Türkiye Jokey Kulübü''nün arkasındaki yüksek trafikli bahis platformları. Karmaşık problemleri ve katmanlı mimarileri severim.'
+  about.2: 'Son bir yıldır tamamen <b>agentic kodlama</b> üzerindeyim: AI agent''lar için araçlar yazıyor, AI server''lar kuruyor ve şirketimin AI yolculuğunda aktif rol alıyorum.'
+  ai.h: AI ile <u>neler yapıyorum</u>
+  ai.1.t: <span lang="en">Agentic</span> kodlama araçları
+  ai.1.d: AI agent'ların mühendislerle birlikte kod okuyup yazmasını ve yayına almasını sağlayan araçlar ve iş akışları.
+  ai.2.t: AI server'lar
+  ai.2.d: AI araçlarını şirketin üzerinde çalıştığı sistemlere ve bağlama bağlayan server'lar.
+  ai.3.t: İzleme için AI
+  ai.3.d: Production sinyallerinde AI; ekipler neler olduğunu daha hızlı anlasın diye.
+  ai.4.t: Performans için AI
+  ai.4.d: Büyük, yüksek trafikli sistemlerde AI ile darboğaz avı ve iyileştirme.
+  work.h: Nerelerde <u>çalıştım</u>
+  work.1.when: 2021<br>→ BUGÜN
+  work.1.a: Agentic kodlama araçları ve AI server'lar; şirketin AI yolculuğunda aktif rol
+  new: YENİ
+  work.1.b: .NET üzerinde ölçeklenebilir bahis platformu özellikleri
+  work.1.c: Veritabanı performans optimizasyonu ve önbellekleme
+  work.1.d: Gerçek zamanlı veri işleme sistemleri
+  work.2.a: Ana bahis sistemleri ve kurum içi uygulamalar
+  work.2.b: Güvenli ödeme altyapısı çözümleri
+  work.2.c: Eski sistemlerin bakımı ve iyileştirilmesi
+  stack.h: Alet <u>çantası</u>
+  chip.1: Agentic kodlama
+  chip.2: AI server'lar
+  chip.3: Agent araçları
+  chip.4: Mikroservisler
+  words.h: Güzel <u>sözler</u>
+  contact.h: Hadi AI konuşalım.
+  contact.p: Agent'lar, AI server'lar, backend savaş hikâyeleri — varım.
+  footer: © Ufuk Özdemir — özenle (ve birkaç agent'la) yapıldı
+  footer.term: terminali aç
+  title: Ufuk Özdemir — Kıdemli Yazılım Geliştirici · Agentic AI
+  description: Ufuk Özdemir — 15+ yıllık deneyimli Senior Software Developer. İzleme, kodlama ve performans için agentic kodlama araçları ve AI server'lar geliştiriyor.
+  og_title: Ufuk Özdemir — agent inşa ediyor
+  og_description: 15+ yıllık backend deneyimi; şimdi agentic kodlama araçları ve AI server'lar geliştiriyor.
+  home_url: /tr/
+  blog_url: /tr/blog/
+  feed_url: /tr/feed.xml
+  other: en
+  other_name: English
+  locale: tr_TR
+  other_locale: en_US
+  nav_label: Ana menü
+  nav_blog: Blog
+  term_open: Terminali aç
+  term_close: Terminali kapat
+  term_input: Komut
+  blog_title: Blog — Ufuk Özdemir
+  blog_description: Ufuk Özdemir; agentic kodlama, AI server'lar ve yapay zekânın gerçek yazılım ekiplerinde kullanımı üzerine pratik rehberler ve deneyimler yazıyor.
+  blog_h: <u>Blog</u>
+  blog_lead: Agentic kodlama, AI server'lar ve yapay zekâyı gerçek yazılım ekiplerinde işe koşmak üzerine pratik yazılar.
+  coming_soon: İlk yazılar yolda. LinkedIn'den takip edebilir ya da RSS ile abone olabilirsin.
+  latest_h: Son <u>yazılar</u>
+  all_posts: Tüm yazılar →
+  min_read: dk okuma
+  published: Yayın
+  updated: Güncelleme
+  read_other: Read this in English
+  read_other_lang: en
+  toc: İçindekiler
+  share: Paylaş
+  copy_link: Linki kopyala
+  copied: Link kopyalandı
+  newer: Daha yeni
+  older: Daha eski
+  author_h: Yazar
+  author_bio: 15+ yıllık backend deneyimine sahip Senior Software Developer. Yapay zekâyı izleme, kodlama ve performans işlerine taşıyan agentic kodlama araçları ve AI server'lar geliştiriyor.
+  more_about: Hakkımda
+  rss: RSS
+  months:
+  - Ocak
+  - Şubat
+  - Mart
+  - Nisan
+  - Mayıs
+  - Haziran
+  - Temmuz
+  - Ağustos
+  - Eylül
+  - Ekim
+  - Kasım
+  - Aralık

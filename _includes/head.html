@@ -1,0 +1,75 @@
+{%- comment -%} <head> for every page. Expects vars.html to have run. {%- endcomment -%}
+{%- if is_post -%}
+  {%- capture page_title -%}{{ page.title }} · Ufuk Özdemir{%- endcapture -%}
+  {%- if page_title.size > 65 -%}{%- assign page_title = page.title -%}{%- endif -%}
+  {%- assign page_desc = page.description -%}
+  {%- assign og_title = page.title -%}{%- assign og_desc = page.description -%}{%- assign og_type = "article" -%}
+{%- elsif page.layout == "blog" -%}
+  {%- assign page_title = t.blog_title -%}{%- assign page_desc = t.blog_description -%}
+  {%- assign og_title = t.blog_title -%}{%- assign og_desc = t.blog_description -%}{%- assign og_type = "website" -%}
+{%- else -%}
+  {%- assign page_title = t.title -%}{%- assign page_desc = t.description -%}
+  {%- assign og_title = t.og_title -%}{%- assign og_desc = t.og_description -%}{%- assign og_type = "profile" -%}
+{%- endif -%}
+{%- assign og_image = page.image | default: "/og.png" | absolute_url -%}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ page_desc | strip_html | escape }}">
+<meta name="author" content="Ufuk Özdemir">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- if url_en %}
+<link rel="alternate" hreflang="en" href="{{ url_en | absolute_url }}">
+<link rel="alternate" hreflang="tr" href="{{ url_tr | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ url_en | absolute_url }}">
+{%- endif %}
+<link rel="alternate" type="application/rss+xml" title="{{ t.blog_title | escape }}" href="{{ t.feed_url | absolute_url }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="ufukozdemir.dev">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ og_title | strip_html | escape }}">
+<meta property="og:description" content="{{ og_desc | strip_html | escape }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ og_title | strip_html | escape }}">
+<meta property="og:locale" content="{{ t.locale }}">
+{%- if url_en %}
+<meta property="og:locale:alternate" content="{{ t.other_locale }}">
+{%- endif %}
+{%- if is_post %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:modified_time" content="{{ page.updated | default: page.date | date_to_xmlschema }}">
+<meta property="article:author" content="{{ '/' | absolute_url }}">
+{%- for tag in page.tags %}
+<meta property="article:tag" content="{{ tag | escape }}">
+{%- endfor %}
+{%- else %}
+<meta property="profile:first_name" content="Ufuk">
+<meta property="profile:last_name" content="Özdemir">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ufukblog">
+<meta name="twitter:creator" content="@ufukblog">
+<meta name="twitter:title" content="{{ og_title | strip_html | escape }}">
+<meta name="twitter:description" content="{{ og_desc | strip_html | escape }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<meta name="theme-color" content="#ffd60a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% if is_post %}{% include jsonld-post.html %}{% elsif page.layout == "blog" %}{% include jsonld-blog.html %}{% else %}{% include jsonld-home.html %}{% endif %}
+<script>
+  /* Apply saved or system theme before paint to avoid a flash. */
+  (function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();
+{%- if is_home and lang == "en" %}
+  /* First visit from a Turkish browser: send to /tr/. The TR/EN button stores a choice that turns this off. */
+  (function(){try{if(!localStorage.getItem('lang')&&/^tr\b/i.test(navigator.language||'')&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))location.replace('/tr/'+location.hash)}catch(e){}})();
+{%- endif %}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">

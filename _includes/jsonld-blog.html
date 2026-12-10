@@ -1,0 +1,15 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": {{ page.url | absolute_url | append: "#blog" | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ t.blog_title | jsonify }},
+  "description": {{ t.blog_description | jsonify }},
+  "inLanguage": {{ lang | jsonify }},
+  "author": {"@id": "https://ufukozdemir.dev/#person", "@type": "Person", "name": "Ufuk Özdemir", "url": "https://ufukozdemir.dev/"},
+  "blogPost": [{% for p in lang_posts limit: 20 %}
+    {"@type": "BlogPosting", "headline": {{ p.title | jsonify }}, "url": {{ p.url | absolute_url | jsonify }}, "datePublished": {{ p.date | date_to_xmlschema | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>

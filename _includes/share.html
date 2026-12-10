@@ -1,0 +1,7 @@
+{%- assign _u = page.url | absolute_url | url_encode -%}
+<div class="share" aria-label="{{ t.share }}">
+  <span class="label">{{ t.share }}</span>
+  <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ _u }}" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <a class="btn" href="https://twitter.com/intent/tweet?url={{ _u }}&amp;text={{ page.title | url_encode }}&amp;via=ufukblog" target="_blank" rel="noopener">X ↗</a>
+  <button class="btn copy-link" type="button" data-url="{{ page.url | absolute_url }}" data-done="{{ t.copied }}">{{ t.copy_link }}</button>
+</div>

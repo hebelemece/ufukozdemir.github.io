@@ -1,0 +1,10 @@
+{%- assign p = include.post -%}
+{%- assign hl = include.h | default: 3 -%}
+<article class="box post-card">
+  <p class="meta"><time datetime="{{ p.date | date_to_xmlschema }}">{% include date.html date=p.date %}</time> · {% include reading-time.html content=p.content %}</p>
+  <h{{ hl }} class="ttl"><a href="{{ p.url }}">{{ p.title }}</a></h{{ hl }}>
+  <p class="desc">{{ p.description }}</p>
+  {%- if p.tags.size > 0 %}
+  <p class="tags">{% for tag in p.tags limit: 4 %}<span class="tag">{{ tag }}</span>{% endfor %}</p>
+  {%- endif %}
+</article>

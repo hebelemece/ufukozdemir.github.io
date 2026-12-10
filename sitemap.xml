@@ -1,17 +1,44 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign pages = "/|/tr/" | split: "|" -%}
+{%- for u in pages %}
   <url>
-    <loc>https://ufukozdemir.dev/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ufukozdemir.dev/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://ufukozdemir.dev/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ufukozdemir.dev/"/>
+    <loc>{{ u | absolute_url }}</loc>
+    <lastmod>{{ site.home_lastmod | date: "%Y-%m-%d" }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{ '/tr/' | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}"/>
   </url>
+{%- endfor %}
+{%- assign en_posts = site.posts | where: "lang", "en" -%}
+{%- assign tr_posts = site.posts | where: "lang", "tr" -%}
+{%- if en_posts.size > 0 and tr_posts.size > 0 %}
+{%- assign blogs = "/blog/|/tr/blog/" | split: "|" -%}
+{%- for u in blogs %}
   <url>
-    <loc>https://ufukozdemir.dev/tr/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ufukozdemir.dev/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://ufukozdemir.dev/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ufukozdemir.dev/"/>
+    <loc>{{ u | absolute_url }}</loc>
+    <lastmod>{{ site.posts.first.date | date: "%Y-%m-%d" }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ '/blog/' | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{ '/tr/blog/' | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ '/blog/' | absolute_url }}"/>
   </url>
+{%- endfor %}
+{%- endif %}
+{%- for post in site.posts %}
+  {%- assign other = "en" -%}{%- if post.lang == "en" -%}{%- assign other = "tr" -%}{%- endif -%}
+  {%- assign pair = site.posts | where: "ref", post.ref | where: "lang", other | first %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.updated | default: post.date | date: "%Y-%m-%d" }}</lastmod>
+    {%- if pair and post.ref %}
+    {%- if post.lang == "en" %}{% assign e = post %}{% assign r = pair %}{% else %}{% assign e = pair %}{% assign r = post %}{% endif %}
+    <xhtml:link rel="alternate" hreflang="en" href="{{ e.url | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{ r.url | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ e.url | absolute_url }}"/>
+    {%- endif %}
+  </url>
+{%- endfor %}
 </urlset>
