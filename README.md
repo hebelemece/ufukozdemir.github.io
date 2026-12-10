@@ -1,44 +1,24 @@
-# vCard - Personal portfolio
+# ufukozdemir.dev
 
-![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/vcard-personal-portfolio)
-![GitHub stars](https://img.shields.io/github/stars/codewithsadee/vcard-personal-portfolio?style=social)
-![GitHub forks](https://img.shields.io/github/forks/codewithsadee/vcard-personal-portfolio?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee)
-[![YouTube Video Views](https://img.shields.io/youtube/views/SoxmIlgf2zM?style=social)](https://youtu.be/SoxmIlgf2zM)
+Personal site of **Ufuk Özdemir** — Senior Software Developer building agentic coding tools and AI servers.
 
-vCard is a fully responsive personal portfolio website, responsive for all devices, built using HTML, CSS, and JavaScript.
+Live at **https://ufukozdemir.dev**, served by GitHub Pages from the `main` branch.
 
-## Demo
+## What's here
 
-![vCard Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![vCard Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
+| File | Purpose |
+|---|---|
+| `index.html` | The whole site: one self-contained page (inline CSS and JS, no build step). Includes the TR/EN switch, dark theme and the terminal corner. |
+| `404.html` | Page GitHub Pages shows for unknown addresses. |
+| `og.png` | Preview image shown when the link is shared (1200×630). |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Site icons. |
+| `robots.txt`, `sitemap.xml` | Search engine hints. |
+| `CNAME` | Custom domain for GitHub Pages. |
 
-## Prerequisites
+## Editing
 
-Before you begin, ensure you have met the following requirements:
-
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
-
-## Installing vCard
-
-To install **vCard**, follow these steps:
-
-Linux and macOS:
-
-```bash
-sudo git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
-
-Windows:
-
-```bash
-git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
-
-## Contact
-
-If you want to contact me you can reach me at [Twitter](https://www.twitter.com/codewithsadee).
-
-## License
-
-This project is **free to use** and does not contains any license.
+- **Text:** English copy lives in the HTML. Turkish copy lives in the `TR` dictionary near the bottom of `index.html`, keyed by each element's `data-i18n` attribute — when you change a sentence, update both.
+- **Colours:** CSS variables at the top of `index.html` (`:root` for the light theme, `[data-theme="dark"]` for the dark one).
+- **Terminal commands:** the `cmds` object in the script at the bottom of `index.html`.
+- **Preview locally:** open `index.html` in a browser; no server needed.
+- After content changes, update `<lastmod>` in `sitemap.xml`.
