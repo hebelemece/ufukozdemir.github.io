@@ -70,7 +70,11 @@ h1{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:1.04;lette
     if (!post) { console.warn(`no ${lang} post with ref ${ref}`); continue; }
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await page.setContent(html(post, lang), { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      await Promise.all(['400 40px "Archivo Black"', '500 20px "Space Grotesk"', '700 20px "Space Grotesk"']
+        .map(f => document.fonts.load(f)));
+      await document.fonts.ready;
+    });
     // Largest font size that keeps the title inside the card.
     await page.evaluate(() => {
       const t = document.getElementById('t');

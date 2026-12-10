@@ -197,3 +197,9 @@ body.post{background-image:none}
 @media(max-width:380px){header nav{gap:5px}header nav .btn{padding:6px 8px;font-size:15px}.tools{margin-left:0}}
 @media(max-width:560px){.posts{grid-template-columns:1fr}.post-head,.blog-hero{padding:26px 20px}.prose{font-size:18px}.author{flex-direction:column}.pager{grid-template-columns:1fr}.pager .newer{grid-column:auto}.cards{grid-template-columns:1fr}.card{min-height:0}.card h3{margin-top:18px}.topbar header{flex-wrap:wrap;padding:10px 12px}header .logo{font-size:16px}header nav{width:100%;justify-content:space-between}.hero .main{padding:34px 22px}.sticker{right:6px}.term .log{height:200px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Checklists in articles */
+.prose li.task-list-item{list-style:none;margin-left:-1.1em}
+.prose li.task-list-item::marker{content:""}
+.prose .task-list-item-checkbox{appearance:none;width:18px;height:18px;border:2.5px solid var(--line);border-radius:5px;background:var(--card);vertical-align:-3px;margin-right:10px}
+/* Long articles: don't keep the two-row header pinned on small screens */
+@media(max-width:760px){body.post .topbar{position:static}}
