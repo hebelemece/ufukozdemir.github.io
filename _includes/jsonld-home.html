@@ -1,0 +1,26 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": {{ page.url | absolute_url | append: "#profile" | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "name": {{ t.title | jsonify }},
+      "inLanguage": {{ lang | jsonify }},
+      "dateModified": {{ site.home_lastmod | date: "%Y-%m-%d" | jsonify }},
+      "isPartOf": {"@id": "https://ufukozdemir.dev/#website"},
+      "mainEntity": {"@id": "https://ufukozdemir.dev/#person"}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ufukozdemir.dev/#website",
+      "url": "https://ufukozdemir.dev/",
+      "name": "Ufuk Özdemir",
+      "inLanguage": ["en", "tr"],
+      "publisher": {"@id": "https://ufukozdemir.dev/#person"}
+    },
+    {% include jsonld-person.html %}
+  ]
+}
+</script>

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Shared per-page variables. Included at the top of every layout (Jekyll renders the
+  innermost layout first, so each layout needs these before it uses them).
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign other = t.other -%}
+{%- assign lang_posts = site.posts | where: "lang", lang -%}
+{%- assign is_home = false -%}{%- if page.layout == "home" -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign is_post = false -%}{%- if page.layout == "post" -%}{%- assign is_post = true -%}{%- endif -%}
+{%- assign pair = nil -%}
+{%- if is_post and page.ref -%}
+  {%- assign pair = site.posts | where: "ref", page.ref | where: "lang", other | first -%}
+{%- endif -%}
+{%- if is_post -%}
+  {%- if pair -%}{%- assign alt_url = pair.url -%}{%- else -%}{%- assign alt_url = site.data.i18n[other].blog_url -%}{%- endif -%}
+{%- else -%}
+  {%- assign alt_url = page.alt -%}
+{%- endif -%}
+{%- comment -%} hreflang targets: only for pages that really exist in both languages {%- endcomment -%}
+{%- assign url_en = nil -%}{%- assign url_tr = nil -%}
+{%- if is_post -%}
+  {%- if pair -%}
+    {%- if lang == "en" -%}{%- assign url_en = page.url -%}{%- assign url_tr = pair.url -%}{%- else -%}{%- assign url_tr = page.url -%}{%- assign url_en = pair.url -%}{%- endif -%}
+  {%- endif -%}
+{%- elsif page.alt -%}
+  {%- if lang == "en" -%}{%- assign url_en = page.url -%}{%- assign url_tr = page.alt -%}{%- else -%}{%- assign url_tr = page.url -%}{%- assign url_en = page.alt -%}{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,33 @@
+# ufukozdemir.dev — built by GitHub Pages (Jekyll 3.10, github-pages gem 232).
+title: Ufuk Özdemir
+url: https://ufukozdemir.dev
+baseurl: ""
+timezone: Europe/Istanbul
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  auto_ids: true
+  toc_levels: "2..3"
+
+# Date shown in the sitemap for the profile pages; bump when the profile changes.
+home_lastmod: 2026-12-11
+
+exclude:
+  - docs
+  - tools
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .github
+
+defaults:
+  - scope: { path: "_posts/en", type: posts }
+    values: { lang: en, layout: post, permalink: "/blog/:title/" }
+  - scope: { path: "_posts/tr", type: posts }
+    values: { lang: tr, layout: post, permalink: "/tr/blog/:title/" }

@@ -1,0 +1,18 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+<div class="wrap first">
+  <div class="box blog-hero">
+    <h1 class="disp">{{ t.blog_h }}</h1>
+    <p>{{ t.blog_lead }}</p>
+    <a class="btn" href="{{ t.feed_url }}">{{ t.rss }} ↗</a>
+  </div>
+  {%- if lang_posts.size > 0 %}
+  <div class="posts list">
+    {%- for post in lang_posts %}{% include post-card.html post=post h=2 %}{% endfor %}
+  </div>
+  {%- else %}
+  <div class="box empty"><p>{{ t.coming_soon }}</p></div>
+  {%- endif %}
+</div>

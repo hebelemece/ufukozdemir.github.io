@@ -1,0 +1,62 @@
+name: Build site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build with Jekyll (same versions as GitHub Pages)
+        run: bundle exec jekyll build --strict_front_matter
+
+      - name: Every post has its other-language pair
+        run: |
+          status=0
+          for lang in en tr; do
+            other=$([ "$lang" = en ] && echo tr || echo en)
+            for f in _posts/$lang/*.md; do
+              [ -e "$f" ] || continue
+              ref=$(sed -n 's/^ref:[[:space:]]*//p' "$f" | head -1 | tr -d '"'"'")
+              if [ -z "$ref" ]; then
+                echo "::error file=$f::post has no ref: field"; status=1; continue
+              fi
+              if ! grep -lq "^ref:[[:space:]]*['\"]\?$ref['\"]\?[[:space:]]*$" _posts/$other/*.md 2>/dev/null; then
+                echo "::warning file=$f::no $other version with ref: $ref yet"
+              fi
+            done
+          done
+          exit $status
+
+      - name: Warn when only one language of a post changed
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- _posts)
+          for f in $changed; do
+            [ -e "$f" ] || continue
+            ref=$(sed -n 's/^ref:[[:space:]]*//p' "$f" | head -1 | tr -d '"'"'")
+            [ -n "$ref" ] || continue
+            pair=$(grep -l "^ref:[[:space:]]*['\"]\?$ref['\"]\?[[:space:]]*$" _posts/*/*.md | grep -v "^$f$" || true)
+            for p in $pair; do
+              if ! echo "$changed" | grep -qx "$p"; then
+                echo "::warning file=$f::$f changed but its pair $p did not. Update both languages."
+              fi
+            done
+          done

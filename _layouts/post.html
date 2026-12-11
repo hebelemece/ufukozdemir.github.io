@@ -1,0 +1,44 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+{%- assign idx = nil -%}
+{%- for p in lang_posts -%}{%- if p.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign newer = nil -%}{%- assign older = nil -%}
+{%- if idx -%}
+  {%- if idx > 0 -%}{%- assign ni = idx | minus: 1 -%}{%- assign newer = lang_posts[ni] -%}{%- endif -%}
+  {%- assign oi = idx | plus: 1 -%}{%- assign older = lang_posts[oi] -%}
+{%- endif -%}
+<div class="wrap first">
+<article class="article" lang="{{ lang }}">
+  <header class="box post-head">
+    <p class="crumbs"><a href="{{ t.blog_url }}">{{ t.nav_blog }}</a>{% if page.tags.size > 0 %} / {{ page.tags | first }}{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.description }}</p>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date %}</time>
+      {%- if page.updated %} · {{ t.updated }}: <time datetime="{{ page.updated | date_to_xmlschema }}">{% include date.html date=page.updated %}</time>{% endif %}
+      · {% include reading-time.html content=content %}
+      {%- if pair %} · <a href="{{ pair.url }}" hreflang="{{ other }}" lang="{{ other }}">{{ t.read_other }}</a>{% endif %}
+    </p>
+  </header>
+
+  <div class="prose">
+{{ content | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox" aria-hidden="true" tabindex="-1"' }}
+  </div>
+
+  <footer class="post-foot">
+    {%- if page.tags.size > 0 %}
+    <p class="tags">{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p>
+    {%- endif %}
+    {% include share.html %}
+    {% include author.html %}
+    {%- if newer or older %}
+    <nav class="pager" aria-label="{{ t.nav_blog }}">
+      {%- if older %}<a class="box older" href="{{ older.url }}"><span>← {{ t.older }}</span>{{ older.title }}</a>{% endif %}
+      {%- if newer %}<a class="box newer" href="{{ newer.url }}"><span>{{ t.newer }} →</span>{{ newer.title }}</a>{% endif %}
+    </nav>
+    {%- endif %}
+  </footer>
+</article>
+</div>

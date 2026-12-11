@@ -1,0 +1,7 @@
+<button class="btn term-open" id="termOpen" type="button" aria-label="{{ t.term_open }}" aria-expanded="false" aria-controls="term">&gt;_</button>
+<section class="term" id="term" role="dialog" aria-label="Terminal">
+  <div class="bar"><i></i><i></i><i></i><span>ufuk@ufukozdemir.dev: ~</span><button type="button" id="termClose" aria-label="{{ t.term_close }}">×</button></div>
+  <div class="log" id="termLog" aria-live="polite"></div>
+  <label>❯ <input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="{{ t.term_input }}"></label>
+</section>
+<script type="application/json" id="termPosts">[{% for p in lang_posts limit: 10 %}{"t":{{ p.title | jsonify }},"u":{{ p.url | jsonify }},"d":{{ p.date | date: "%Y-%m-%d" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>

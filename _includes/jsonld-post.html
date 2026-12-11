@@ -1,0 +1,22 @@
+{%- assign _words = content | strip_html | number_of_words -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": {{ page.url | absolute_url | append: "#article" | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "image": {{ og_image | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+  "inLanguage": {{ lang | jsonify }},
+  "wordCount": {{ _words }},
+  "keywords": {{ page.tags | jsonify }},
+  "author": {"@id": "https://ufukozdemir.dev/#person", "@type": "Person", "name": "Ufuk Özdemir", "url": "https://ufukozdemir.dev/"},
+  "publisher": {"@id": "https://ufukozdemir.dev/#person", "@type": "Person", "name": "Ufuk Özdemir", "url": "https://ufukozdemir.dev/"},
+  "isPartOf": {"@type": "Blog", "@id": {{ t.blog_url | absolute_url | append: "#blog" | jsonify }}}{% if pair %},
+  "{% if lang == 'tr' %}workTranslation{% else %}translationOfWork{% endif %}": {"@id": {{ pair.url | absolute_url | append: "#article" | jsonify }}}{% endif %}
+}
+</script>

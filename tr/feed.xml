@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /tr/feed.xml
+---
+{% include feed.xml lang="tr" %}

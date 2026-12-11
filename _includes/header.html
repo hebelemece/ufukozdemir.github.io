@@ -1,0 +1,19 @@
+{%- if is_home -%}{%- assign sec = "" -%}{%- else -%}{%- assign sec = t.home_url -%}{%- endif -%}
+<div class="topbar"><div class="wrap">
+  <header class="box">
+    <a class="logo" href="{{ t.home_url }}">UFUKOZDEMIR.DEV</a>
+    <nav aria-label="{{ t.nav_label }}">
+      <a class="btn sec" href="{{ sec }}#about">{{ t["nav.about"] }}</a>
+      <a class="btn sec" href="{{ sec }}#ai">{{ t["nav.ai"] }}</a>
+      <a class="btn sec" href="{{ sec }}#work">{{ t["nav.work"] }}</a>
+      {%- if lang_posts.size > 0 %}
+      <a class="btn blog-link{% if is_post or page.layout == 'blog' %} p{% endif %}" href="{{ t.blog_url }}"{% if page.layout == 'blog' %} aria-current="page"{% endif %}>{{ t.nav_blog }}</a>
+      {%- endif %}
+      <a class="btn y" href="{{ sec }}#contact">{{ t["nav.hi"] }}</a>
+      <span class="tools">
+        <a class="btn icon" id="lang" href="{{ alt_url }}" hreflang="{{ other }}" lang="{{ other }}" title="{{ t.other_name }}" data-lang="{{ other }}">{{ other | upcase }}</a>
+        <button class="btn icon" id="theme" type="button" aria-label="Switch to dark theme">☾</button>
+      </span>
+    </nav>
+  </header>
+</div></div>

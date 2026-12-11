@@ -1,0 +1,92 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+{%- assign h = t -%}
+<div class="wrap first">
+  <div class="hero">
+    <div class="box main ink">
+      <span class="sticker">{{ h["sticker"] }}</span>
+      <h1 class="disp"><span lang="tr">Ufuk<br>Özdemir</span><br><mark>{{ h["h1"] }}</mark></h1>
+      <p>{{ h["lead"] }}</p>
+      <a class="btn" href="#ai">{{ h["cta.see"] }}</a>
+    </div>
+    <div class="side">
+      <div class="box stat g ink"><b>15+</b><span>{{ h["stat1"] }}</span></div>
+      <div class="box stat b"><b>365</b><span>{{ h["stat2"] }}</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="marq" aria-hidden="true" lang="en"><div>
+  Agentic coding <span>✦</span> AI servers <span>✦</span> Monitoring <span>✦</span> Performance <span>✦</span> .NET <span>✦</span> Microservices <span>✦</span>
+  Agentic coding <span>✦</span> AI servers <span>✦</span> Monitoring <span>✦</span> Performance <span>✦</span> .NET <span>✦</span> Microservices <span>✦</span>
+  Agentic coding <span>✦</span> AI servers <span>✦</span> Monitoring <span>✦</span> Performance <span>✦</span> .NET <span>✦</span> Microservices <span>✦</span>
+  Agentic coding <span>✦</span> AI servers <span>✦</span> Monitoring <span>✦</span> Performance <span>✦</span> .NET <span>✦</span> Microservices <span>✦</span>
+</div></div>
+
+<div class="wrap">
+  <h2 class="disp" id="about">{{ h["about.h"] }}</h2>
+  <div class="about">
+    <div class="box"><p>{{ h["about.1"] }}</p></div>
+    <div class="box b"><p>{{ h["about.2"] }}</p></div>
+  </div>
+
+  <h2 class="disp" id="ai">{{ h["ai.h"] }}</h2>
+  <div class="cards">
+    <div class="box card c1"><span class="n">01</span><h3>{{ h["ai.1.t"] }}</h3><p>{{ h["ai.1.d"] }}</p></div>
+    <div class="box card c2"><span class="n">02</span><h3>{{ h["ai.2.t"] }}</h3><p>{{ h["ai.2.d"] }}</p></div>
+    <div class="box card c3"><span class="n">03</span><h3>{{ h["ai.3.t"] }}</h3><p>{{ h["ai.3.d"] }}</p></div>
+    <div class="box card c4"><span class="n">04</span><h3>{{ h["ai.4.t"] }}</h3><p>{{ h["ai.4.d"] }}</p></div>
+  </div>
+
+  {%- if lang_posts.size > 0 %}
+  <h2 class="disp" id="writing">{{ t.latest_h }}</h2>
+  <div class="posts">
+    {%- for post in lang_posts limit: 3 %}{% include post-card.html post=post %}{% endfor %}
+  </div>
+  <p class="more"><a class="btn y" href="{{ t.blog_url }}">{{ t.all_posts }}</a></p>
+  {%- endif %}
+
+  <h2 class="disp" id="work">{{ h["work.h"] }}</h2>
+  <div class="jobs">
+    <div class="box job"><div class="when">{{ h["work.1.when"] }}</div><div class="what">
+      <h3>Nesine.com</h3><h4 lang="en">Senior Software Developer</h4>
+      <ul>
+        <li><span>{{ h["work.1.a"] }}</span><span class="new-tag">{{ h["new"] }}</span></li>
+        <li>{{ h["work.1.b"] }}</li>
+        <li>{{ h["work.1.c"] }}</li>
+        <li>{{ h["work.1.d"] }}</li>
+      </ul>
+    </div></div>
+    <div class="box job"><div class="when">2012<br>→ 2021</div><div class="what">
+      <h3>Türkiye Jokey Kulübü</h3><h4 lang="en">Senior Software Developer</h4>
+      <ul>
+        <li>{{ h["work.2.a"] }}</li>
+        <li>{{ h["work.2.b"] }}</li>
+        <li>{{ h["work.2.c"] }}</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <h2 class="disp" id="stack">{{ h["stack.h"] }}</h2>
+  <div class="chips">
+    <span class="chip ai">{{ h["chip.1"] }}</span><span class="chip ai">{{ h["chip.2"] }}</span><span class="chip ai">{{ h["chip.3"] }}</span>
+    <span class="chip">C#</span><span class="chip">.NET Core</span><span class="chip">{{ h["chip.4"] }}</span><span class="chip">SQL Server</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">RabbitMQ</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
+  </div>
+
+  <h2 class="disp">{{ h["words.h"] }}</h2>
+  <div class="quotes">
+    <figure class="box q" lang="en"><blockquote>He is a good developer who is open to self-improvement and actively follows new developments. He has a personality that will make a difference where he works.</blockquote><cite lang="tr">Taner Başyiğit</cite></figure>
+    <figure class="box q" lang="en"><blockquote>With his work ethic, problem-solving ability, and experience, he is someone who will add value to every organization he works with.</blockquote><cite lang="tr">Ömer Ünaldı</cite></figure>
+  </div>
+
+  <div class="box cta" id="contact">
+    <h2 class="disp">{{ h["contact.h"] }}</h2>
+    <p>{{ h["contact.p"] }}</p>
+    <a class="btn y" href="mailto:ufuko@icloud.com">ufuko@icloud.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/ufuko/" rel="me">LinkedIn ↗</a>
+    <a class="btn g" href="https://twitter.com/ufukblog" rel="me">X ↗</a>
+    <a class="btn" href="https://www.supertarifler.com">Süper Tarifler ↗</a>
+  </div>
+</div>
