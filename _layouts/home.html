@@ -13,7 +13,8 @@ layout: base
     </div>
     <div class="side">
       <div class="box stat g ink"><b>15+</b><span>{{ h["stat1"] }}</span></div>
-      <div class="box stat b"><b>365</b><span>{{ h["stat2"] }}</span></div>
+      {%- assign since_s = site.agentic_since | date: "%s" | plus: 0 -%}{%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+      <div class="box stat b"><b id="agenticDays" data-since="{{ site.agentic_since | date: "%Y-%m-%d" }}">{{ now_s | minus: since_s | divided_by: 86400 }}</b><span>{{ h["stat2"] }}</span></div>
     </div>
   </div>
 </div>
