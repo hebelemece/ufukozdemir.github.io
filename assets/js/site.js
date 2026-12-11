@@ -91,3 +91,16 @@
     if(e.key==='`'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!term.classList.contains('on')&&!/input|textarea|select/i.test(document.activeElement.tagName))show();
   });
 })();
+
+// Days since agentic coding started; the build writes a fallback, this keeps it current.
+(function () {
+  var el = document.getElementById('agenticDays');
+  if (!el) return;
+  var p = (el.getAttribute('data-since') || '').split('-');
+  if (p.length !== 3) return;
+  var start = Date.UTC(+p[0], p[1] - 1, +p[2]);
+  var now = new Date();
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.floor((today - start) / 86400000);
+  if (days > 0) el.textContent = days;
+})();
