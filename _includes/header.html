@@ -9,6 +9,7 @@
       {%- if lang_posts.size > 0 %}
       <a class="btn blog-link{% if is_post or page.layout == 'blog' %} p{% endif %}" href="{{ t.blog_url }}"{% if page.layout == 'blog' %} aria-current="page"{% endif %}>{{ t.nav_blog }}</a>
       {%- endif %}
+      <a class="btn sec" href="https://news.ufukozdemir.dev/{% if lang == 'tr' %}tr/{% endif %}">{{ t.nav_news }} ↗</a>
       <a class="btn y" href="{{ sec }}#contact">{{ t["nav.hi"] }}</a>
       <span class="tools">
         <a class="btn icon" id="lang" href="{{ alt_url }}" hreflang="{{ other }}" lang="{{ other }}" title="{{ t.other_name }}" data-lang="{{ other }}">{{ other | upcase }}</a>
