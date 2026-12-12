@@ -9,7 +9,7 @@ en:
   nav.hi: Say hi
   sticker: ★ agentic since '25
   h1: builds agents.
-  lead: Senior Software Developer. 15+ years of backend engineering, now writing agentic coding tools and AI servers that do real work.
+  lead: Senior Software Developer. 14+ years of backend engineering, now writing agentic coding tools and AI servers that do real work.
   cta.see: See what I build ↓
   stat1: years shipping backend
   stat2: days deep in agentic coding
@@ -26,7 +26,7 @@ en:
   ai.4.t: AI for performance
   ai.4.d: Hunting bottlenecks and tuning large, high-traffic systems with AI.
   work.h: Where I've <u>worked</u>
-  work.1.when: 2021<br>→ NOW
+  work.1.when: 2022<br>→ NOW
   work.1.a: Agentic coding tools &amp; AI servers; active role in the company's AI journey
   new: NEW
   work.1.b: Scalable betting platform features on .NET
@@ -46,9 +46,9 @@ en:
   footer: © Ufuk Özdemir — made with care (and a few agents)
   footer.term: open terminal
   title: Ufuk Özdemir — Senior Software Developer · Agentic AI
-  description: Ufuk Özdemir — Senior Software Developer with 15+ years in backend, building agentic coding tools and AI servers for monitoring, coding and performance.
+  description: Ufuk Özdemir — Senior Software Developer with 14+ years in backend, building agentic coding tools and AI servers for monitoring, coding and performance.
   og_title: Ufuk Özdemir — builds agents
-  og_description: 15+ years of backend engineering, now building agentic coding tools and AI servers.
+  og_description: 14+ years of backend engineering, now building agentic coding tools and AI servers.
   home_url: /
   blog_url: /blog/
   feed_url: /feed.xml
@@ -80,7 +80,7 @@ en:
   newer: Newer
   older: Older
   author_h: Written by
-  author_bio: Senior Software Developer with 15+ years in backend engineering. Builds agentic coding tools and AI servers that bring AI into monitoring, coding and performance work.
+  author_bio: Senior Software Developer with 14+ years in backend engineering. Builds agentic coding tools and AI servers that bring AI into monitoring, coding and performance work.
   more_about: More about me
   rss: RSS
   months:
@@ -105,7 +105,7 @@ tr:
   nav.hi: Merhaba de
   sticker: ★ 2025'ten beri agentic
   h1: agent inşa ediyor.
-  lead: Senior Software Developer. 15+ yıllık backend deneyimi; şimdi gerçek iş yapan agentic kodlama araçları ve AI server'lar yazıyor.
+  lead: Senior Software Developer. 14+ yıllık backend deneyimi; şimdi gerçek iş yapan agentic kodlama araçları ve AI server'lar yazıyor.
   cta.see: Neler yaptığıma bak ↓
   stat1: yıllık backend deneyimi
   stat2: gündür <span lang="en">agentic</span> kodlamanın içinde
@@ -122,7 +122,7 @@ tr:
   ai.4.t: Performans için AI
   ai.4.d: Büyük, yüksek trafikli sistemlerde AI ile darboğaz avı ve iyileştirme.
   work.h: Nerelerde <u>çalıştım</u>
-  work.1.when: 2021<br>→ BUGÜN
+  work.1.when: 2022<br>→ BUGÜN
   work.1.a: Agentic kodlama araçları ve AI server'lar; şirketin AI yolculuğunda aktif rol
   new: YENİ
   work.1.b: .NET üzerinde ölçeklenebilir bahis platformu özellikleri
@@ -142,9 +142,9 @@ tr:
   footer: © Ufuk Özdemir — özenle (ve birkaç agent'la) yapıldı
   footer.term: terminali aç
   title: Ufuk Özdemir — Kıdemli Yazılım Geliştirici · Agentic AI
-  description: Ufuk Özdemir — 15+ yıllık deneyimli Senior Software Developer. İzleme, kodlama ve performans için agentic kodlama araçları ve AI server'lar geliştiriyor.
+  description: Ufuk Özdemir — 14+ yıllık deneyimli Senior Software Developer. İzleme, kodlama ve performans için agentic kodlama araçları ve AI server'lar geliştiriyor.
   og_title: Ufuk Özdemir — agent inşa ediyor
-  og_description: 15+ yıllık backend deneyimi; şimdi agentic kodlama araçları ve AI server'lar geliştiriyor.
+  og_description: 14+ yıllık backend deneyimi; şimdi agentic kodlama araçları ve AI server'lar geliştiriyor.
   home_url: /tr/
   blog_url: /tr/blog/
   feed_url: /tr/feed.xml
@@ -176,7 +176,7 @@ tr:
   newer: Daha yeni
   older: Daha eski
   author_h: Yazar
-  author_bio: 15+ yıllık backend deneyimine sahip Senior Software Developer. Yapay zekâyı izleme, kodlama ve performans işlerine taşıyan agentic kodlama araçları ve AI server'lar geliştiriyor.
+  author_bio: 14+ yıllık backend deneyimine sahip Senior Software Developer. Yapay zekâyı izleme, kodlama ve performans işlerine taşıyan agentic kodlama araçları ve AI server'lar geliştiriyor.
   more_about: Hakkımda
   rss: RSS
   months:

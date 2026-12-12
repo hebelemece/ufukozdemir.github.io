@@ -16,7 +16,7 @@ kramdown:
 # Date shown in the sitemap for the profile pages; bump when the profile changes.
 # Start of agentic coding work; the homepage counts days from here.
 agentic_since: 2025-11-14
-home_lastmod: 2026-12-11
+home_lastmod: 2026-12-13
 
 exclude:
   - docs
