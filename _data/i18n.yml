@@ -58,6 +58,7 @@ en:
   other_locale: tr_TR
   nav_label: Main
   nav_blog: Blog
+  nav_news: Ufuk Daily
   term_open: Open terminal
   term_close: Close terminal
   term_input: Command
@@ -154,6 +155,7 @@ tr:
   other_locale: en_US
   nav_label: Ana menü
   nav_blog: Blog
+  nav_news: Ufuk Günlük
   term_open: Terminali aç
   term_close: Terminali kapat
   term_input: Komut
